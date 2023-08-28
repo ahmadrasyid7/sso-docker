@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      args:
+        user: ssodev
+        uid: 1000
+      context: ./.docker/php/fpm
+      dockerfile: Dockerfile
+    image: rst-idp
+    container_name: rst-idp-app
+    restart: unless-stopped
+    working_dir: /var/www/httpdocs
+    volumes:
+      - ./:/var/www/httpdocs
+      - ./.docker/php/config.ini:/usr/local/etc/php/conf.d/config.ini
+    networks:
+      - idp_net
+  db:
+    image: mysql:5.7.40 
+    command: --default-authentication-plugin=mysql_native_password --max_allowed_packet=32505856
+    container_name: rst-idp-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: idp_local
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_PASSWORD: secret
+      MYSQL_USER: idpuser
+      TZ: Asia/Jakarta
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./.docker/mysql/data:/docker-entrypoint-initdb.d
+      - ./.docker/mysql/cnf/custom.cnf:/etc/mysql/conf.d/custom.cnf
+      - idp-data:/var/lib/mysql
+    hostname: idp_db
+    networks:
+      - idp_net
+  nginx:
+    image: nginx:1.22.1-alpine
+    container_name: rst-idp-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/httpdocs
+      - ./.docker/nginx:/etc/nginx/conf.d
+    networks:
+      - idp_net
+    depends_on:
+      - app
+
+volumes:
+  idp-data:
+
+networks:
+  idp_net:
