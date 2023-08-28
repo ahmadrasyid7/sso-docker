@@ -19,7 +19,7 @@ RUN set -eux; \
         intl \
         zip
 
-COPY --from=composer_upstream --link /composer /usr/bin/composer
+COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /srv
 

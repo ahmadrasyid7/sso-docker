@@ -7,8 +7,6 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../idp-master:/srv/idp-master
-    ports:
-      - "80:80"
     depends_on:
       - db
     networks:
@@ -23,20 +21,22 @@ services:
       - ../idp-master:/srv/idp-master
       - ./nginx/vhost/idp.conf:/etc/nginx/idp.conf
       - ./nginx/vhost/idp-master.conf:/etc/nginx/idp-master.conf
+    ports:
+      - "80:80"
     networks:
-      - rst-network
-    aliases:
-      - idp-local.rschooltoday.test
-      - idp-master-local.rschooltoday.test
+      rst-network:
+        aliases:
+          - idp-local.rschooltoday.test
+          - idp-master-local.rschooltoday.test
     depends_on:
       - php80
 
   db:
-    image: mysql:latest
+    image: mysql:8.0
     container_name: rst-db
     restart: unless-stopped
-    env:
-      - MYSQL_ROOT_PASSWORD: secret
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
     volumes:
       - rst-data:/var/lib/mysql
     ports:
@@ -45,7 +45,7 @@ services:
       - rst-network
 
 networks:
-  - rst-network
+  rst-network:
 
 volumes:
-  - rst-data
+  rst-data:
