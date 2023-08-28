@@ -19,8 +19,9 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../idp-master:/srv/idp-master
-      - ./nginx/vhost/idp.conf:/etc/nginx/idp.conf
-      - ./nginx/vhost/idp-master.conf:/etc/nginx/idp-master.conf
+      - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
+      - ./nginx/vhost/idp-master.conf:/etc/nginx/conf.d/idp-master.conf
+    working_dir: /srv
     ports:
       - "80:80"
     networks:
