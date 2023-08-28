@@ -1,1 +1,51 @@
-# init
+services:
+  php80:
+    build: .
+    image: rst-php80-fpm
+    container_name: rst-php80
+    restart: unless-stopped
+    volumes:
+      - ../idp:/srv/idp
+      - ../idp-master:/srv/idp-master
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    networks:
+      - rst-network
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: rst-nginx
+    restart: unless-stopped
+    volumes:
+      - ../idp:/srv/idp
+      - ../idp-master:/srv/idp-master
+      - ./nginx/vhost/idp.conf:/etc/nginx/idp.conf
+      - ./nginx/vhost/idp-master.conf:/etc/nginx/idp-master.conf
+    networks:
+      - rst-network
+    aliases:
+      - idp-local.rschooltoday.test
+      - idp-master-local.rschooltoday.test
+    depends_on:
+      - php80
+
+  db:
+    image: mysql:latest
+    container_name: rst-db
+    restart: unless-stopped
+    env:
+      - MYSQL_ROOT_PASSWORD: secret
+    volumes:
+      - rst-data:/var/lib/mysql
+    ports:
+      - "3308:3306"
+    networks:
+      - rst-network
+
+networks:
+  - rst-network
+
+volumes:
+  - rst-data
