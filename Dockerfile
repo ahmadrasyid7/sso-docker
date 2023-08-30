@@ -10,6 +10,9 @@ FROM php_upstream AS php80
 # php extensions installer: https://github.com/mlocati/docker-php-extension-installer
 COPY --from=php_extension_installer_upstream --link /usr/bin/install-php-extensions /usr/local/bin
 
+RUN apk add --no-cache \
+    git
+
 # -e -> Exit on Error
 # -u -> Treat Unset Variables as Errors
 # -x -> Print Commands
