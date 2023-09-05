@@ -11,7 +11,8 @@ FROM php_upstream AS php80
 COPY --from=php_extension_installer_upstream --link /usr/bin/install-php-extensions /usr/local/bin
 
 RUN apk add --no-cache \
-    git
+    git \
+    openssh
 
 # -e -> Exit on Error
 # -u -> Treat Unset Variables as Errors
