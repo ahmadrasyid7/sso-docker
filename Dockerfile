@@ -12,7 +12,8 @@ COPY --from=php_extension_installer_upstream --link /usr/bin/install-php-extensi
 
 RUN apk add --no-cache \
     git \
-    openssh
+    openssh \
+    make
 
 # -e -> Exit on Error
 # -u -> Treat Unset Variables as Errors
