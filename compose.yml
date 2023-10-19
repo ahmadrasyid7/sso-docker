@@ -8,6 +8,7 @@ services:
       - ../idp:/srv/idp
       - ../idp-master:/srv/idp-master
       - ../idp-test:/srv/idp-test
+      - ../idp-staging:/srv/idp-staging
     depends_on:
       - db
     networks:
@@ -21,9 +22,13 @@ services:
       - ../idp:/srv/idp
       - ../idp-master:/srv/idp-master
       - ../idp-test:/srv/idp-test
+      - ../idp-staging:/srv/idp-staging
+      # - ../idp-demo:/srv/idp-demo
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/idp-master.conf:/etc/nginx/conf.d/idp-master.conf
       - ./nginx/vhost/idp-test.conf:/etc/nginx/conf.d/idp-test.conf
+      - ./nginx/vhost/idp-staging.conf:/etc/nginx/conf.d/idp-staging.conf
+      # - ./nginx/vhost/idp-demo.conf:/etc/nginx/conf.d/idp-demo.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -33,6 +38,8 @@ services:
           - idp-local.rschooltoday.test
           - idp-master-local.rschooltoday.test
           - idp-test-local.rschooltoday.test
+          - idp-staging-local.rschooltoday.test
+          # - idp-demo-local.rschooltoday.test
     depends_on:
       - php80
 
