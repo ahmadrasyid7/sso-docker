@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     volumes:
       - ../idp:/srv/idp
+      - ../rschool-api:/srv/rschool-api
         #- ../idp-master:/srv/idp-master
         #- ../idp-test:/srv/idp-test
         #- ../idp-staging:/srv/idp-staging
@@ -20,11 +21,13 @@ services:
     restart: unless-stopped
     volumes:
       - ../idp:/srv/idp
+      - ../rschool-api:/srv/rschool-api
         #- ../idp-master:/srv/idp-master
         #- ../idp-test:/srv/idp-test
         #- ../idp-staging:/srv/idp-staging
       # - ../idp-demo:/srv/idp-demo
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
+      - ./nginx/vhost/rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
       #- ./nginx/vhost/idp-master.conf:/etc/nginx/conf.d/idp-master.conf
       #- ./nginx/vhost/idp-test.conf:/etc/nginx/conf.d/idp-test.conf
       #- ./nginx/vhost/idp-staging.conf:/etc/nginx/conf.d/idp-staging.conf
@@ -36,6 +39,7 @@ services:
       rst-network:
         aliases:
           - idp-local.rschooltoday.test
+          - api-local.rschooltoday.test
             #- idp-master-local.rschooltoday.test
             #- idp-test-local.rschooltoday.test
             #- idp-staging-local.rschooltoday.test
@@ -56,7 +60,7 @@ services:
     networks:
       - rst-network
 
-  adminer:      
+  adminer:
     image: adminer
     restart: unless-stopped
     ports:
