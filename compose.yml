@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     volumes:
       - ../idp:/srv/idp
+      - ../rst-acs:/srv/rst-acs
     depends_on:
       - db
     networks:
@@ -17,7 +18,9 @@ services:
     restart: unless-stopped
     volumes:
       - ../idp:/srv/idp
+      - ../rst-acs:/srv/rst-acs
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
+      - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -25,6 +28,7 @@ services:
       rst-network:
         aliases:
           - idp-local.rschooltoday.test
+          - rst-acs-local.rschooltoday.test
     depends_on:
       - php80
 
