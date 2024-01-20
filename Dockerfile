@@ -23,7 +23,8 @@ RUN set -eux; \
         mysqli \
         pdo_mysql \
         intl \
-        zip
+        zip \
+        redis
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 

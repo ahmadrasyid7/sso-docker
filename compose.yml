@@ -54,8 +54,20 @@ services:
     networks:
       - rst-network
 
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --save 60 1 --loglevel warning --requirepass nwfQPGPnoxW6L69hRsb304hp7MOC
+    volumes:
+      - rst-redis:/data
+    networks:
+      - rst-network
+
 networks:
   rst-network:
 
 volumes:
   rst-data:
+  rst-redis:
