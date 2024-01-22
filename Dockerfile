@@ -24,7 +24,8 @@ RUN set -eux; \
         pdo_mysql \
         intl \
         zip \
-        redis
+        redis \
+        ldap
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
