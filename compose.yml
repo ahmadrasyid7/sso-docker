@@ -7,6 +7,7 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
+      - ../rschool-api:/srv/rschool-api
       - ../rst-simplesamlphp:/srv/rst-simplesamlphp
     depends_on:
       - db
@@ -20,8 +21,10 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
+      - ../rschool-api:/srv/rschool-api
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
+      - ./nginx/vhost/rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -30,6 +33,7 @@ services:
         aliases:
           - idp-local.rschooltoday.test
           - rst-acs-local.rschooltoday.test
+          - api-local.rschooltoday.test
     depends_on:
       - php80
 

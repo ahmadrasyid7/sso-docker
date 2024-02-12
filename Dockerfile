@@ -25,7 +25,8 @@ RUN set -eux; \
         intl \
         zip \
         redis \
-        ldap
+        ldap \
+        gd
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
