@@ -8,7 +8,6 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
-      - ../rst-simplesamlphp:/srv/rst-simplesamlphp
       - ../sso-acs-proxy:/srv/sso-acs-proxy
     depends_on:
       - db
