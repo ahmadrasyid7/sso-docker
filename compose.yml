@@ -9,6 +9,8 @@ services:
       - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
       - ../sso-acs-proxy:/srv/sso-acs-proxy
+      - ../sso-wp:/srv/sso-wp
+      - ../or-cc-core:/srv/or-cc-core
     depends_on:
       - db
     networks:
@@ -23,10 +25,14 @@ services:
       - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
       - ../sso-acs-proxy:/srv/sso-acs-proxy
+      - ../sso-wp:/srv/sso-wp
+      - ../or-cc-core:/srv/or-cc-core
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
       - ./nginx/vhost/rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
       - ./nginx/vhost/sso-acs-proxy.conf:/etc/nginx/conf.d/sso-acs-proxy.conf
+      - ./nginx/vhost/sso-wp.conf:/etc/nginx/conf.d/sso-wp.conf
+      - ./nginx/vhost/or-cc-core.conf:/etc/nginx/conf.d/or-cc-core.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -37,6 +43,8 @@ services:
           - rst-acs-local.rschooltoday.test
           - api-local.rschooltoday.test
           - acs-local.rschooltoday.test
+          - sso-wp.rschooltoday.test
+          - or-cc-core.rschooltoday.test
     depends_on:
       - php80
 

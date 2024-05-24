@@ -30,6 +30,8 @@ RUN set -eux; \
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
+COPY .ssh /root/.ssh
+
 WORKDIR /srv
 
-EXPOSE 80
+EXPOSE 9000
