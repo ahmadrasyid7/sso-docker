@@ -8,6 +8,7 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../acs-google-saml:/srv/acs-google-saml
+      - ../acs-duo-saml:/srv/acs-duo-saml
 #      - ../rschool-api:/srv/rschool-api
 #      - ../sso-acs-proxy:/srv/sso-acs-proxy
       - ../sso-wp:/srv/sso-wp
@@ -25,6 +26,7 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../acs-google-saml:/srv/acs-google-saml
+      - ../acs-duo-saml:/srv/acs-duo-saml
 #      - ../rschool-api:/srv/rschool-api
 #      - ../sso-acs-proxy:/srv/sso-acs-proxy
       - ../sso-wp:/srv/sso-wp
@@ -32,6 +34,7 @@ services:
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
       - ./nginx/vhost/acs-google-saml.conf:/etc/nginx/conf.d/acs-google-saml.conf
+      - ./nginx/vhost/acs-duo-saml.conf:/etc/nginx/conf.d/acs-duo-saml.conf
 #      - ./nginx/vhost/rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
 #      - ./nginx/vhost/sso-acs-proxy.conf:/etc/nginx/conf.d/sso-acs-proxy.conf
       - ./nginx/vhost/sso-wp.conf:/etc/nginx/conf.d/sso-wp.conf
@@ -45,6 +48,7 @@ services:
           - idp-local.rschooltoday.test
           - rst-acs-local.rschooltoday.test
           - acs-google-saml.rschooltoday.test
+          - acs-duo-saml.rschooltoday.test
 #          - api-local.rschooltoday.test
 #          - acs-local.rschooltoday.test
 #          - sso-wp.rschooltoday.test
