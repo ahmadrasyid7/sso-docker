@@ -11,6 +11,7 @@ services:
       - ../acs-duo-saml:/srv/acs-duo-saml
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../sso-wp:/srv/sso-wp
+      - ../cc-mps:/srv/cc-mps
     depends_on:
       - db
     networks:
@@ -27,12 +28,14 @@ services:
       - ../acs-duo-saml:/srv/acs-duo-saml
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../sso-wp:/srv/sso-wp
+      - ../cc-mps:/srv/cc-mps
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
       - ./nginx/vhost/acs-google-saml.conf:/etc/nginx/conf.d/acs-google-saml.conf
       - ./nginx/vhost/acs-duo-saml.conf:/etc/nginx/conf.d/acs-duo-saml.conf
       - ./nginx/vhost/acs-okta-saml.conf:/etc/nginx/conf.d/acs-okta-saml.conf
       - ./nginx/vhost/sso-wp.conf:/etc/nginx/conf.d/sso-wp.conf
+      - ./nginx/vhost/cc-mps.conf:/etc/nginx/conf.d/cc-mps.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -44,6 +47,7 @@ services:
           - acs-google-saml.rschooltoday.test
           - acs-duo-saml.rschooltoday.test
           - acs-okta-saml.rschooltoday.test
+          - cc-mps.rschooltoday.test
     depends_on:
       - php80
 
