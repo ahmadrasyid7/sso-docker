@@ -16,6 +16,18 @@ services:
       - db
     networks:
       - rst-network
+      
+  cc-vhsl:
+    build: .
+    image: rst-php80-fpm
+    container_name: cc-vhsl
+    restart: unless-stopped
+    volumes:
+      - ../cc-vhsl:/srv/cc-vhsl
+    depends_on:
+      - db
+    networks:
+      - rst-network
 
   nginx:
     image: nginx:1.25-alpine
@@ -29,6 +41,7 @@ services:
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../sso-wp:/srv/sso-wp
       - ../cc-mps:/srv/cc-mps
+      - ../cc-vhsl:/srv/cc-vhsl
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
       - ./nginx/vhost/acs-google-saml.conf:/etc/nginx/conf.d/acs-google-saml.conf
@@ -36,6 +49,7 @@ services:
       - ./nginx/vhost/acs-okta-saml.conf:/etc/nginx/conf.d/acs-okta-saml.conf
       - ./nginx/vhost/sso-wp.conf:/etc/nginx/conf.d/sso-wp.conf
       - ./nginx/vhost/cc-mps.conf:/etc/nginx/conf.d/cc-mps.conf
+      - ./nginx/vhost/cc-vhsl.conf:/etc/nginx/conf.d/cc-vhsl.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -48,6 +62,7 @@ services:
           - acs-duo-saml.rschooltoday.test
           - acs-okta-saml.rschooltoday.test
           - cc-mps.rschooltoday.test
+          - cc-vhsl.rschooltoday.test
     depends_on:
       - php80
 
