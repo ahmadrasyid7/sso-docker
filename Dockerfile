@@ -7,6 +7,10 @@ FROM composer:latest AS composer_upstream
 
 FROM php_upstream AS php80
 
+# Use the default production configuration
+#RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY ./php/php.ini "$PHP_INI_DIR/php.ini"
+
 # php extensions installer: https://github.com/mlocati/docker-php-extension-installer
 COPY --from=php_extension_installer_upstream --link /usr/bin/install-php-extensions /usr/local/bin
 
