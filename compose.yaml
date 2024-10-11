@@ -14,6 +14,7 @@ services:
       - ../cc-mps:/srv/cc-mps
       - ../cc-vhsl:/srv/cc-vhsl
       - ../cc-rill:/srv/cc-rill
+      - ../example-sso-client:/srv/example-sso-client
     depends_on:
       - db
     networks:
@@ -46,6 +47,7 @@ services:
       - ../cc-mps:/srv/cc-mps
       - ../cc-vhsl:/srv/cc-vhsl
       - ../cc-rill:/srv/cc-rill
+      - ../example-sso-client:/srv/example-sso-client
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/idp-php82.conf:/etc/nginx/conf.d/idp-php82.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
@@ -56,6 +58,7 @@ services:
       - ./nginx/vhost/cc-mps.conf:/etc/nginx/conf.d/cc-mps.conf
       - ./nginx/vhost/cc-vhsl.conf:/etc/nginx/conf.d/cc-vhsl.conf
       - ./nginx/vhost/cc-rill.conf:/etc/nginx/conf.d/cc-rill.conf
+      - ./nginx/vhost/example-sso-client.conf:/etc/nginx/conf.d/example-sso-client.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -70,6 +73,7 @@ services:
           - acs-okta-saml.rschooltoday.test
           - cc-mps.rschooltoday.test
           - cc-vhsl.rschooltoday.test
+          - example-sso-client.rschooltoday.test
     depends_on:
       - php80
       - php82
