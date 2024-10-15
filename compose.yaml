@@ -21,12 +21,24 @@ services:
       - rst-network
 
   php82:
-    build: ./php/8.2
+    build: ./php/82
     image: rst-php82-fpm
     container_name: rst-php82
     restart: unless-stopped
     volumes:
       - ../idp-php82:/srv/idp-php82
+    depends_on:
+      - db
+    networks:
+      - rst-network
+
+  php74:
+    build: ./php/74
+    image: rst-php74-fpm
+    container_name: rst-php74
+    restart: unless-stopped
+    volumes:
+      - ../rsp-crmnscu:/srv/rsp-crmnscu
     depends_on:
       - db
     networks:
@@ -47,6 +59,7 @@ services:
       - ../cc-mps:/srv/cc-mps
       - ../cc-vhsl:/srv/cc-vhsl
       - ../cc-rill:/srv/cc-rill
+      - ../rsp-crmnscu:/srv/rsp-crmnscu
       - ../example-sso-client:/srv/example-sso-client
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/idp-php82.conf:/etc/nginx/conf.d/idp-php82.conf
@@ -59,6 +72,7 @@ services:
       - ./nginx/vhost/cc-vhsl.conf:/etc/nginx/conf.d/cc-vhsl.conf
       - ./nginx/vhost/cc-rill.conf:/etc/nginx/conf.d/cc-rill.conf
       - ./nginx/vhost/example-sso-client.conf:/etc/nginx/conf.d/example-sso-client.conf
+      - ./nginx/vhost/rsp-crmnscu.conf:/etc/nginx/conf.d/rsp-crmnscu.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -74,9 +88,11 @@ services:
           - cc-mps.rschooltoday.test
           - cc-vhsl.rschooltoday.test
           - example-sso-client.rschooltoday.test
+          - rsp-crmnscu.rschooltoday.test
     depends_on:
       - php80
       - php82
+      - php74
       - redis
 
   db:
