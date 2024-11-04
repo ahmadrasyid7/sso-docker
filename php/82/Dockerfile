@@ -13,7 +13,8 @@ COPY --from=php_extension_installer_upstream --link /usr/bin/install-php-extensi
 RUN apk add --no-cache \
     git \
     openssh \
-    make
+    make \
+    bash
 
 # -e -> Exit on Error
 # -u -> Treat Unset Variables as Errors
@@ -26,8 +27,15 @@ RUN set -eux; \
         zip \
         redis \
         ldap \
-        gd
+        gd \
+        opcache
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
+
+# install symfony-cli
+RUN curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.alpine.sh' | bash && \
+    apk add symfony-cli
+
+RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
 WORKDIR /srv

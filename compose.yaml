@@ -27,6 +27,9 @@ services:
     restart: unless-stopped
     volumes:
       - ../idp-php82:/srv/idp-php82
+      - ../demo-symfony:/srv/demo-symfony
+      - ../idp-symfony:/srv/idp-symfony
+      - ../experiment-symfony:/srv/experiment-symfony
     depends_on:
       - db
     networks:
@@ -61,6 +64,9 @@ services:
       - ../cc-rill:/srv/cc-rill
       - ../rsp-crmnscu:/srv/rsp-crmnscu
       - ../example-sso-client:/srv/example-sso-client
+      - ../experiment-symfony:/srv/experiment-symfony
+      - ../demo-symfony:/srv/demo-symfony
+      - ../idp-symfony:/srv/idp-symfony
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
       - ./nginx/vhost/idp-php82.conf:/etc/nginx/conf.d/idp-php82.conf
       - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
@@ -73,6 +79,9 @@ services:
       - ./nginx/vhost/cc-rill.conf:/etc/nginx/conf.d/cc-rill.conf
       - ./nginx/vhost/example-sso-client.conf:/etc/nginx/conf.d/example-sso-client.conf
       - ./nginx/vhost/rsp-crmnscu.conf:/etc/nginx/conf.d/rsp-crmnscu.conf
+      - ./nginx/vhost/experiment-symfony.conf:/etc/nginx/conf.d/experiment-symfony.conf
+      - ./nginx/vhost/demo-symfony.conf:/etc/nginx/conf.d/demo-symfony.conf
+      - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
     working_dir: /srv
     ports:
       - "80:80"
@@ -89,6 +98,7 @@ services:
           - cc-vhsl.rschooltoday.test
           - example-sso-client.rschooltoday.test
           - rsp-crmnscu.rschooltoday.test
+          - idp-symfony.rschooltoday.test
     depends_on:
       - php80
       - php82
