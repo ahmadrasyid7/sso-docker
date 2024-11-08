@@ -36,3 +36,4 @@ Vagrantfile
 
 # Built Visual Studio Code Extensions
 *.vsix
+/cert-gen/certs/*.pem

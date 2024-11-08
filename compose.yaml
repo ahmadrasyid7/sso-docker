@@ -15,6 +15,7 @@ services:
       - ../cc-vhsl:/srv/cc-vhsl
       - ../cc-rill:/srv/cc-rill
       - ../example-sso-client:/srv/example-sso-client
+      - ./cert-gen/certs:/certs
     depends_on:
       - db
     networks:
@@ -111,8 +112,15 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: secret
+    command: 
+      - --ssl-ca=/etc/mysql/certs/ca-cert.pem
+      - --ssl-cert=/etc/mysql/certs/server-cert.pem
+      - --ssl-key=/etc/mysql/certs/server-key.pem
+      - --ssl=1
+      - --require_secure_transport=ON
     volumes:
       - rst-data:/var/lib/mysql
+      - ./cert-gen/certs:/etc/mysql/certs
     ports:
       - "3308:3306"
     networks:
@@ -128,6 +136,27 @@ services:
       - rst-redis:/data
     networks:
       - rst-network
+
+  cert-gen:
+    build: ./cert-gen
+    image: test-cert-gen
+    volumes:
+      - ./cert-gen/certs:/certs
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        rm -rf /certs/* &&
+        openssl genrsa 2048 > /certs/ca-key.pem &&
+        openssl req -new -x509 -nodes -days 3650 -key /certs/ca-key.pem -subj "/CN=db/O=myorg/C=US" > /certs/ca-cert.pem &&
+        openssl req -newkey rsa:2048 -days 3650 -nodes -keyout /certs/server-key.pem -subj "/CN=db/O=myorg/C=US" > /certs/server-req.pem &&
+        openssl x509 -req -in /certs/server-req.pem -days 3650 -CA /certs/ca-cert.pem -CAkey /certs/ca-key.pem -set_serial 01 > /certs/server-cert.pem &&
+        openssl rsa -in /certs/server-key.pem -out /certs/server-key.pem &&
+        openssl req -newkey rsa:2048 -days 3650 -nodes -keyout /certs/client-key.pem -subj "/CN=db/O=myorg/C=US" > /certs/client-req.pem &&
+        openssl x509 -req -in /certs/client-req.pem -days 3650 -CA /certs/ca-cert.pem -CAkey /certs/ca-key.pem -set_serial 01 > /certs/client-cert.pem &&
+        openssl rsa -in /certs/client-key.pem -out /certs/client-key.pem &&
+        chmod 644 /certs/*
+    restart: "no"
 
 networks:
   rst-network:
