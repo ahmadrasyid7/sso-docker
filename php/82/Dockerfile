@@ -14,7 +14,8 @@ RUN apk add --no-cache \
     git \
     openssh \
     make \
-    bash
+    bash \
+    alpine-conf
 
 # -e -> Exit on Error
 # -u -> Treat Unset Variables as Errors
@@ -37,5 +38,10 @@ RUN curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.alpine.sh' 
     apk add symfony-cli
 
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
+
+RUN setup-user -a appuser && \
+    echo 'permit nopass :wheel' > /etc/doas.d/doas.conf
+
+USER appuser
 
 WORKDIR /srv

@@ -137,6 +137,15 @@ services:
     networks:
       - rst-network
 
+#  node22:
+#    build: ./node
+#    image: rst-node-alpine
+#    container_name: rst-node
+#    volumes:
+#      - ../idp-symfony:/srv/idp-symfony
+#    networks:
+#      - rst-network
+
 #  cert-gen:
 #    build: ./cert-gen
 #    image: test-cert-gen
