@@ -1,175 +1,62 @@
 services:
-  php80:
-    build: .
-    image: rst-php80-fpm
-    container_name: rst-php80
-    restart: unless-stopped
+  php80-fpm:
+    build: ./php/80
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
-      - ../acs-google-saml:/srv/acs-google-saml
-      - ../acs-duo-saml:/srv/acs-duo-saml
-      - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
-      - ../sso-wp:/srv/sso-wp
-      - ../cc-mps:/srv/cc-mps
-      - ../cc-vhsl:/srv/cc-vhsl
-      - ../cc-rill:/srv/cc-rill
-      - ../example-sso-client:/srv/example-sso-client
-#      - ./cert-gen/certs:/certs
-    depends_on:
-      - db
-    networks:
-      - rst-network
-
-  php82:
-    build: ./php/82
-    image: rst-php82-fpm
-    container_name: rst-php82
-    restart: unless-stopped
-    volumes:
-      - ../idp-php82:/srv/idp-php82
-      - ../demo-symfony:/srv/demo-symfony
-      - ../idp-symfony:/srv/idp-symfony
-      - ../experiment-symfony:/srv/experiment-symfony
-    depends_on:
-      - db
-    networks:
-      - rst-network
-
-  php74:
-    build: ./php/74
-    image: rst-php74-fpm
-    container_name: rst-php74
-    restart: unless-stopped
-    volumes:
-      - ../rsp-crmnscu:/srv/rsp-crmnscu
-    depends_on:
-      - db
-    networks:
-      - rst-network
+      - db-data:/var/lib/mysql-data
       
-  nginx:
-    image: nginx:1.25-alpine
-    container_name: rst-nginx
-    restart: no
+  php81-fpm:
+    build: ./php/81
+    volumes:
+      - db-data:/var/lib/mysql-data
+
+  php82-fpm:
+    build: ./php/82
+    volumes:
+      - ../idp-symfony:/srv/idp-symfony
+      - db-data:/var/lib/mysql-data
+
+  webserver:
+    image: nginx:1.27.4-alpine
     volumes:
       - ../idp:/srv/idp
-      - ../idp-php82:/srv/idp-php82
-      - ../rst-acs:/srv/rst-acs
-      - ../acs-google-saml:/srv/acs-google-saml
-      - ../acs-duo-saml:/srv/acs-duo-saml
-      - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
-      - ../sso-wp:/srv/sso-wp
-      - ../cc-mps:/srv/cc-mps
-      - ../cc-vhsl:/srv/cc-vhsl
-      - ../cc-rill:/srv/cc-rill
-      - ../rsp-crmnscu:/srv/rsp-crmnscu
-      - ../example-sso-client:/srv/example-sso-client
-      - ../experiment-symfony:/srv/experiment-symfony
-      - ../demo-symfony:/srv/demo-symfony
-      - ../idp-symfony:/srv/idp-symfony
       - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
-      - ./nginx/vhost/idp-php82.conf:/etc/nginx/conf.d/idp-php82.conf
-      - ./nginx/vhost/rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
-      - ./nginx/vhost/acs-google-saml.conf:/etc/nginx/conf.d/acs-google-saml.conf
-      - ./nginx/vhost/acs-duo-saml.conf:/etc/nginx/conf.d/acs-duo-saml.conf
-      - ./nginx/vhost/acs-okta-saml.conf:/etc/nginx/conf.d/acs-okta-saml.conf
-      - ./nginx/vhost/sso-wp.conf:/etc/nginx/conf.d/sso-wp.conf
-      - ./nginx/vhost/cc-mps.conf:/etc/nginx/conf.d/cc-mps.conf
-      - ./nginx/vhost/cc-vhsl.conf:/etc/nginx/conf.d/cc-vhsl.conf
-      - ./nginx/vhost/cc-rill.conf:/etc/nginx/conf.d/cc-rill.conf
-      - ./nginx/vhost/example-sso-client.conf:/etc/nginx/conf.d/example-sso-client.conf
-      - ./nginx/vhost/rsp-crmnscu.conf:/etc/nginx/conf.d/rsp-crmnscu.conf
-      - ./nginx/vhost/experiment-symfony.conf:/etc/nginx/conf.d/experiment-symfony.conf
-      - ./nginx/vhost/demo-symfony.conf:/etc/nginx/conf.d/demo-symfony.conf
+      - ../rst-acs:/srv/rst-acs
+      - ./nginx/vhost/acs.conf:/etc/nginx/conf.d/acs.conf
+      - ../idp-symfony:/srv/idp-symfony
       - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
-    working_dir: /srv
     ports:
       - "80:80"
     networks:
-      rst-network:
+      default:
         aliases:
           - idp-local.rschooltoday.test
-          - idp-php82.rschooltoday.test
-          - rst-acs-local.rschooltoday.test
-          - acs-google-saml.rschooltoday.test
-          - acs-duo-saml.rschooltoday.test
-          - acs-okta-saml.rschooltoday.test
-          - cc-mps.rschooltoday.test
-          - cc-vhsl.rschooltoday.test
-          - example-sso-client.rschooltoday.test
-          - rsp-crmnscu.rschooltoday.test
           - idp-symfony.rschooltoday.test
-    depends_on:
-      - php80
-      - php82
-      - php74
-      - redis
 
   db:
-    image: mysql:8.0
-    container_name: rst-db
-    restart: unless-stopped
+    image: mysql:8.0.42
     environment:
       MYSQL_ROOT_PASSWORD: secret
-#    command:
-#      - --ssl-ca=/etc/mysql/certs/ca-cert.pem
-#      - --ssl-cert=/etc/mysql/certs/server-cert.pem
-#      - --ssl-key=/etc/mysql/certs/server-key.pem
-#      - --ssl=1
-#      - --require_secure_transport=ON
+    commmand:
+      - --require_transport_secure=ON
     volumes:
-      - rst-data:/var/lib/mysql
-#      - ./cert-gen/certs:/etc/mysql/certs
+      - db-data:/var/lib/mysql
     ports:
-      - "3308:3306"
+      - "3306:3306"
     networks:
-      - rst-network
+      default:
+        aliases:
+          - MySQL_Server_8.0.42_Auto_Generated_Server_Certificate
 
   redis:
     image: redis:7.2-alpine
-    restart: unless-stopped
     ports:
       - "6379:6379"
     command: redis-server --save 60 1 --loglevel warning --requirepass nwfQPGPnoxW6L69hRsb304hp7MOC
     volumes:
-      - rst-redis:/data
-    networks:
-      - rst-network
-
-#  node22:
-#    build: ./node
-#    image: rst-node-alpine
-#    container_name: rst-node
-#    volumes:
-#      - ../idp-symfony:/srv/idp-symfony
-#    networks:
-#      - rst-network
-
-#  cert-gen:
-#    build: ./cert-gen
-#    image: test-cert-gen
-#    volumes:
-#      - ./cert-gen/certs:/certs
-#    entrypoint:
-#      - /bin/sh
-#      - -c
-#      - |
-#        rm -rf /certs/* &&
-#        openssl genrsa 2048 > /certs/ca-key.pem &&
-#        openssl req -new -x509 -nodes -days 3650 -key /certs/ca-key.pem -subj "/CN=db/O=myorg/C=US" > /certs/ca-cert.pem &&
-#        openssl req -newkey rsa:2048 -days 3650 -nodes -keyout /certs/server-key.pem -subj "/CN=db/O=myorg/C=US" > /certs/server-req.pem &&
-#        openssl x509 -req -in /certs/server-req.pem -days 3650 -CA /certs/ca-cert.pem -CAkey /certs/ca-key.pem -set_serial 01 > /certs/server-cert.pem &&
-#        openssl rsa -in /certs/server-key.pem -out /certs/server-key.pem &&
-#        openssl req -newkey rsa:2048 -days 3650 -nodes -keyout /certs/client-key.pem -subj "/CN=db/O=myorg/C=US" > /certs/client-req.pem &&
-#        openssl x509 -req -in /certs/client-req.pem -days 3650 -CA /certs/ca-cert.pem -CAkey /certs/ca-key.pem -set_serial 01 > /certs/client-cert.pem &&
-#        openssl rsa -in /certs/client-key.pem -out /certs/client-key.pem &&
-#        chmod 644 /certs/*
-#    restart: "no"
-
-networks:
-  rst-network:
+      - redis-data:/data
 
 volumes:
-  rst-data:
-  rst-redis:
+  db-data:
+  redis-data:
