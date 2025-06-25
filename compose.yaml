@@ -36,12 +36,21 @@ services:
     image: mysql:8.0.42
     environment:
       MYSQL_ROOT_PASSWORD: secret
-    command:
-      - --require_secure_transport=ON
     ports:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
+
+  db-ssl:
+    image: mysql:8.0.42
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    command:
+      - --require_secure_transport=ON
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-ssl-data:/var/lib/mysql
     networks:
       default:
         aliases:
@@ -57,4 +66,5 @@ services:
 
 volumes:
   db-data:
+  db-ssl-data:
   redis-data:
