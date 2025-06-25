@@ -2,19 +2,20 @@
 
 # Versions
 FROM php:8.2-fpm-alpine AS php_upstream
-FROM mlocati/php-extension-installer:latest AS php_extension_installer_upstream
 FROM composer:latest AS composer_upstream
 
 FROM php_upstream AS php82
 
+# Use the default production configuration
+RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
+
 # php extensions installer: https://github.com/mlocati/docker-php-extension-installer
-COPY --from=php_extension_installer_upstream --link /usr/bin/install-php-extensions /usr/local/bin
+COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 RUN apk add --no-cache \
     git \
     openssh \
     make \
-    bash \
     alpine-conf
 
 # -e -> Exit on Error
@@ -26,18 +27,12 @@ RUN set -eux; \
         pdo_mysql \
         intl \
         zip \
-        redis \
-        ldap \
-        gd \
-        opcache
+        opcache \
+        apcu \
+        xdebug \
+        ldap
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
-
-# install symfony-cli
-RUN curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.alpine.sh' | bash && \
-    apk add symfony-cli
-
-RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
 RUN setup-user -a appuser && \
     echo 'permit nopass :wheel' > /etc/doas.d/doas.conf
@@ -45,3 +40,5 @@ RUN setup-user -a appuser && \
 USER appuser
 
 WORKDIR /srv
+
+EXPOSE 9000

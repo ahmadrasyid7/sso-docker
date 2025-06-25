@@ -6,11 +6,6 @@ services:
       - ../rst-acs:/srv/rst-acs
       - db-data:/var/lib/mysql-data
       
-  php81-fpm:
-    build: ./php/81
-    volumes:
-      - db-data:/var/lib/mysql-data
-
   php82-fpm:
     build: ./php/82
     volumes:
