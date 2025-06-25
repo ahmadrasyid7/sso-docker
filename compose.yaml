@@ -4,6 +4,7 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
+      - ../rschool-api:/srv/rschool-api
       - db-data:/var/lib/mysql-data
       
   php82-fpm:
@@ -21,6 +22,8 @@ services:
       - ./nginx/vhost/acs.conf:/etc/nginx/conf.d/acs.conf
       - ../idp-symfony:/srv/idp-symfony
       - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
+      - ../rschool-api:/srv/rschool-api
+      - ./nginx/vhost/rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
     ports:
       - "80:80"
     networks:
@@ -33,12 +36,12 @@ services:
     image: mysql:8.0.42
     environment:
       MYSQL_ROOT_PASSWORD: secret
-    commmand:
-      - --require_transport_secure=ON
-    volumes:
-      - db-data:/var/lib/mysql
+    command:
+      - --require_secure_transport=ON
     ports:
       - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
     networks:
       default:
         aliases:
