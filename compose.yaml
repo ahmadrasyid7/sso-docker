@@ -40,6 +40,11 @@ services:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
+    
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
 
   db-ssl:
     image: mysql:8.0.42
