@@ -5,7 +5,7 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
-      - db-data:/var/lib/mysql-data
+      - db-ssl-data:/var/lib/mysql-data
       
   php82-fpm:
     build: ./php/82
