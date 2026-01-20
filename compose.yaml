@@ -1,21 +1,5 @@
 services:
-  php80-fpm:
-    build:
-      context: ./
-      dockerfile: ./php80.Dockerfile
-    volumes:
-      # - ../idp:/srv/idp
-      # - ../rst-acs:/srv/rst-acs
-      - ../rschool-api:/srv/rschool-api
-      - db-ssl-data:/var/lib/mysql-data-ssl
-
-  # php82-fpm:
-  #   build: ./php/82
-  #   volumes:
-  #     - ../idp-symfony:/srv/idp-symfony
-  #     - db-data:/var/lib/mysql-data
-
-  webserver:
+  nginx:
     image: nginx:stable-alpine
     volumes:
       # - ../idp:/srv/idp
@@ -34,6 +18,28 @@ services:
     #       - idp-local.rschooltoday.test
     #       - idp-symfony.rschooltoday.test
 
+  php80-fpm:
+    build:
+      context: ./
+      dockerfile: ./php80.Dockerfile
+    volumes:
+      # - ../idp:/srv/idp
+      # - ../rst-acs:/srv/rst-acs
+      # - db-ssl-data:/var/lib/mysql-data-ssl
+
+  php81-fpm:
+    build:
+      context: ./
+      dockerfile: ./php81.Dockerfile
+    volumes:
+      - ../rschool-api:/srv/rschool-api
+
+  # php82-fpm:
+  #   build: ./php/82
+  #   volumes:
+  #     - ../idp-symfony:/srv/idp-symfony
+  #     - db-data:/var/lib/mysql-data
+
   db:
     image: mysql:8.0
     environment:
@@ -42,11 +48,6 @@ services:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
-
-  adminer:
-    image: adminer
-    ports:
-      - "8080:8080"
 
   db-ssl:
     image: mysql:8.0.42
@@ -70,6 +71,11 @@ services:
     command: redis-server --save 60 1 --loglevel warning --requirepass nwfQPGPnoxW6L69hRsb304hp7MOC
     volumes:
       - redis-data:/data
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
 
 volumes:
   db-data:

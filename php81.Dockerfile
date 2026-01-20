@@ -23,18 +23,18 @@ RUN apk add --no-cache \
 # -x -> Print Commands
 RUN set -eux; \
     install-php-extensions \
-        mysqli \
-        pdo_mysql \
-        intl \
-        zip \
-        redis \
-        ldap \
-        gd
+    mysqli \
+    pdo_mysql \
+    intl \
+    zip \
+    redis \
+    ldap \
+    gd
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
 RUN setup-user -a appuser && \
-     echo 'permit nopass :wheel' > /etc/doas.d/doas.conf
+    echo 'permit nopass :wheel' > /etc/doas.d/doas.conf
 
 USER appuser
 
