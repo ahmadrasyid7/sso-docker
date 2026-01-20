@@ -1,46 +1,48 @@
 services:
   php80-fpm:
-    build: ./php/80
+    build:
+      context: ./
+      dockerfile: ./php80.Dockerfile
     volumes:
-      - ../idp:/srv/idp
-      - ../rst-acs:/srv/rst-acs
+      # - ../idp:/srv/idp
+      # - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
-      - db-ssl-data:/var/lib/mysql-data
-      
-  php82-fpm:
-    build: ./php/82
-    volumes:
-      - ../idp-symfony:/srv/idp-symfony
-      - db-data:/var/lib/mysql-data
+      - db-ssl-data:/var/lib/mysql-data-ssl
+
+  # php82-fpm:
+  #   build: ./php/82
+  #   volumes:
+  #     - ../idp-symfony:/srv/idp-symfony
+  #     - db-data:/var/lib/mysql-data
 
   webserver:
-    image: nginx:1.27.4-alpine
+    image: nginx:stable-alpine
     volumes:
-      - ../idp:/srv/idp
-      - ./nginx/vhost/idp.conf:/etc/nginx/conf.d/idp.conf
-      - ../rst-acs:/srv/rst-acs
-      - ./nginx/vhost/acs.conf:/etc/nginx/conf.d/acs.conf
-      - ../idp-symfony:/srv/idp-symfony
-      - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
+      # - ../idp:/srv/idp
+      # - ./nginx-idp.conf:/etc/nginx/conf.d/idp.conf
+      # - ../rst-acs:/srv/rst-acs
+      # - ./nginx/vhost/acs.conf:/etc/nginx/conf.d/acs.conf
+      # - ../idp-symfony:/srv/idp-symfony
+      # - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
       - ../rschool-api:/srv/rschool-api
-      - ./nginx/vhost/rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
+      - ./nginx-rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
     ports:
       - "80:80"
-    networks:
-      default:
-        aliases:
-          - idp-local.rschooltoday.test
-          - idp-symfony.rschooltoday.test
+    # networks:
+    #   default:
+    #     aliases:
+    #       - idp-local.rschooltoday.test
+    #       - idp-symfony.rschooltoday.test
 
   db:
-    image: mysql:8.0.42
+    image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: secret
     ports:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
-    
+
   adminer:
     image: adminer
     ports:

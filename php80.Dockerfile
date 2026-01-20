@@ -4,7 +4,7 @@
 FROM php:8.0-fpm-alpine AS php_upstream
 FROM composer:latest AS composer_upstream
 
-FROM php_upstream AS php80
+FROM php_upstream AS base
 
 # Use the default production configuration
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
@@ -16,25 +16,30 @@ RUN apk add --no-cache \
     git \
     openssh \
     make \
-    alpine-conf
+    alpine-conf \
+    nodejs \
+    npm
 
 # -e -> Exit on Error
 # -u -> Treat Unset Variables as Errors
 # -x -> Print Commands
 RUN set -eux; \
     install-php-extensions \
-        mysqli \
-        pdo_mysql \
-        intl \
-        zip \
-        redis \
-        ldap \
-        gd
+    mysqli \
+    pdo_mysql \
+    intl \
+    zip \
+    redis \
+    ldap \
+    xdebug \
+    gd
+
+COPY ./php-custom-xdebug-config.ini "$PHP_INI_DIR/conf.d/custom-xdebug-config.ini"
 
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
 RUN setup-user -a appuser && \
-     echo 'permit nopass :wheel' > /etc/doas.d/doas.conf
+    echo 'permit nopass :wheel' > /etc/doas.d/doas.conf
 
 USER appuser
 
