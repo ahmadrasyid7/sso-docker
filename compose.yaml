@@ -1,6 +1,8 @@
 services:
   nginx:
-    image: nginx:stable-alpine
+    build:
+      context: ./
+      dockerfile: ./nginx.Dockerfile
     volumes:
       # - ../idp:/srv/idp
       # - ./nginx-idp.conf:/etc/nginx/conf.d/idp.conf
@@ -9,7 +11,6 @@ services:
       # - ../idp-symfony:/srv/idp-symfony
       # - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
       - ../rschool-api:/srv/rschool-api
-      - ./nginx-rschool-api.conf:/etc/nginx/conf.d/rschool-api.conf
     ports:
       - "80:80"
     # networks:
@@ -18,14 +19,14 @@ services:
     #       - idp-local.rschooltoday.test
     #       - idp-symfony.rschooltoday.test
 
-  php80-fpm:
-    build:
-      context: ./
-      dockerfile: ./php80.Dockerfile
-    volumes:
-      # - ../idp:/srv/idp
-      # - ../rst-acs:/srv/rst-acs
-      # - db-ssl-data:/var/lib/mysql-data-ssl
+  # php80-fpm:
+  #   build:
+  #     context: ./
+  #     dockerfile: ./php80.Dockerfile
+  #   volumes:
+  #     - ../idp:/srv/idp
+  #     - ../rst-acs:/srv/rst-acs
+  #     - db-ssl-data:/var/lib/mysql-data-ssl
 
   php81-fpm:
     build:

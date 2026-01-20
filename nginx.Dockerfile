@@ -1,0 +1,9 @@
+# syntax=docker/dockerfile:1
+
+FROM nginx:stable-alpine
+
+# Update apk repositories
+RUN apk update
+
+# Copy the nginx configuration file
+COPY ./nginx-rschool-api.conf /etc/nginx/conf.d/rschool-api.conf
