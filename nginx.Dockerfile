@@ -6,5 +6,6 @@ FROM nginx:stable-alpine
 RUN apk update
 
 # Copy the nginx configuration file
+COPY ./nginx-idp.conf /etc/nginx/conf.d/idp.conf
 COPY ./nginx-rschool-api.conf /etc/nginx/conf.d/rschool-api.conf
 COPY ./nginx-rschool-api2.conf /etc/nginx/conf.d/rschool-api2.conf

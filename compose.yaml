@@ -4,30 +4,19 @@ services:
       context: ./
       dockerfile: ./nginx.Dockerfile
     volumes:
-      # - ../idp:/srv/idp
-      # - ./nginx-idp.conf:/etc/nginx/conf.d/idp.conf
-      # - ../rst-acs:/srv/rst-acs
-      # - ./nginx/vhost/acs.conf:/etc/nginx/conf.d/acs.conf
-      # - ../idp-symfony:/srv/idp-symfony
-      # - ./nginx/vhost/idp-symfony.conf:/etc/nginx/conf.d/idp-symfony.conf
+      - ../idp:/srv/idp
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
     ports:
       - "80:80"
-    # networks:
-    #   default:
-    #     aliases:
-    #       - idp-local.rschooltoday.test
-    #       - idp-symfony.rschooltoday.test
 
-  # php80-fpm:
-  #   build:
-  #     context: ./
-  #     dockerfile: ./php80.Dockerfile
-  #   volumes:
-  #     - ../idp:/srv/idp
-  #     - ../rst-acs:/srv/rst-acs
-  #     - db-ssl-data:/var/lib/mysql-data-ssl
+  php80-fpm:
+    build:
+      context: ./
+      dockerfile: ./php80.Dockerfile
+    volumes:
+      - ../idp:/srv/idp
+      - db-ssl-data:/var/lib/mysql-data-ssl
 
   php81-fpm:
     build:
@@ -36,12 +25,6 @@ services:
     volumes:
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
-
-  # php82-fpm:
-  #   build: ./php/82
-  #   volumes:
-  #     - ../idp-symfony:/srv/idp-symfony
-  #     - db-data:/var/lib/mysql-data
 
   db:
     image: mysql:8.0
