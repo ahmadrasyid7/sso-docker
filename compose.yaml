@@ -50,6 +50,15 @@ services:
         aliases:
           - MySQL_Server_8.0.42_Auto_Generated_Server_Certificate
 
+  mysql84:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql84-data:/var/lib/mysql
+
   redis:
     image: redis:7.2-alpine
     ports:
@@ -67,3 +76,4 @@ volumes:
   db-data:
   db-ssl-data:
   redis-data:
+  mysql84-data:
