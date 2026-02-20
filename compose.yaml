@@ -7,6 +7,7 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../acs-google-saml:/srv/acs-google-saml
+      - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
     ports:
@@ -20,6 +21,7 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../acs-google-saml:/srv/acs-google-saml
+      - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - db-ssl-data:/var/lib/mysql-data-ssl
 
   php81-fpm:
