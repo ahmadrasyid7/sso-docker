@@ -5,6 +5,7 @@ services:
       dockerfile: ./nginx.Dockerfile
     volumes:
       - ../idp:/srv/idp
+      - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
     ports:
@@ -16,6 +17,7 @@ services:
       dockerfile: ./php80.Dockerfile
     volumes:
       - ../idp:/srv/idp
+      - ../rst-acs:/srv/rst-acs
       - db-ssl-data:/var/lib/mysql-data-ssl
 
   php81-fpm:
