@@ -6,6 +6,7 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
+      - ../acs-google-saml:/srv/acs-google-saml
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
     ports:
@@ -18,6 +19,7 @@ services:
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
+      - ../acs-google-saml:/srv/acs-google-saml
       - db-ssl-data:/var/lib/mysql-data-ssl
 
   php81-fpm:
