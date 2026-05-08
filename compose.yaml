@@ -19,7 +19,6 @@ services:
       context: ./
       dockerfile: ./php80.Dockerfile
     volumes:
-      - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../acs-google-saml:/srv/acs-google-saml
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
@@ -31,8 +30,10 @@ services:
       context: ./
       dockerfile: ./php81.Dockerfile
     volumes:
+      - ../idp:/srv/idp
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
+      - db-ssl-data:/var/lib/mysql-data-ssl
 
   db:
     image: mysql:8.0
