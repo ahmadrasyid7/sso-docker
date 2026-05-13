@@ -19,7 +19,6 @@ services:
       context: ./
       dockerfile: ./php80.Dockerfile
     volumes:
-      - ../rst-acs:/srv/rst-acs
       - ../acs-google-saml:/srv/acs-google-saml
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../acs-duo-saml:/srv/acs-duo-saml
@@ -31,9 +30,11 @@ services:
       dockerfile: ./php81.Dockerfile
     volumes:
       - ../idp:/srv/idp
+      - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
       - ../rschool-api2:/srv/rschool-api2
       - db-ssl-data:/var/lib/mysql-data-ssl
+      - mysql84-data-ssl:/var/lib/mysql
 
   db:
     image: mysql:8.0
@@ -59,14 +60,20 @@ services:
         aliases:
           - MySQL_Server_8.0.42_Auto_Generated_Server_Certificate
 
-  mysql84:
-    image: mysql:8.4
+  mysql84-ssl:
+    image: mysql:8.4.9
     environment:
       MYSQL_ROOT_PASSWORD: secret
+    command:
+      - --require_secure_transport=ON
     ports:
       - "3308:3306"
     volumes:
-      - mysql84-data:/var/lib/mysql
+      - mysql84-data-ssl:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - MySQL_Server_8.4.9_Auto_Generated_Server_Certificate
 
   redis:
     image: redis:7.2-alpine
@@ -85,4 +92,4 @@ volumes:
   db-data:
   db-ssl-data:
   redis-data:
-  mysql84-data:
+  mysql84-data-ssl:
