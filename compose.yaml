@@ -10,7 +10,6 @@ services:
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../acs-duo-saml:/srv/acs-duo-saml
       - ../rschool-api:/srv/rschool-api
-      - ../rschool-api2:/srv/rschool-api2
     ports:
       - "80:80"
 
@@ -32,7 +31,6 @@ services:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
       - ../rschool-api:/srv/rschool-api
-      - ../rschool-api2:/srv/rschool-api2
       - db-ssl-data:/var/lib/mysql-data-ssl
       - mysql84-data-ssl:/var/lib/mysql
 
