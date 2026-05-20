@@ -21,7 +21,9 @@ services:
       - ../acs-google-saml:/srv/acs-google-saml
       - ../acs-okta-sso-lib:/srv/acs-okta-sso-lib
       - ../acs-duo-saml:/srv/acs-duo-saml
+      - ../rst-acs:/srv/rst-acs
       - db-ssl-data:/var/lib/mysql-data-ssl
+      - mysql84-data-ssl:/var/lib/mysql84-data-ssl
 
   php81-fpm:
     build:
