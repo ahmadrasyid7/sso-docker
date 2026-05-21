@@ -29,6 +29,16 @@ services:
     build:
       context: ./
       dockerfile: ./php81.Dockerfile
+    environment:
+      - SIMPLESAMLPHP_ENV=development
+      - SIMPLESAMLPHP_BASEURLPATH=http://idp-local.rschooltoday.test/samlidp/
+      - SIMPLESAMLPHP_ADMIN_PASSWORD=secret
+      - DB_HOST=MySQL_Server_8.4.9_Auto_Generated_Server_Certificate
+      - DB_PORT=3306
+      - DB_NAME_IDP=idp_local
+      - DB_USER=root
+      - DB_PASSWORD=secret
+      - DB_SSL_CA=/var/lib/mysql/ca.pem
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
