@@ -30,15 +30,23 @@ services:
       context: ./
       dockerfile: ./php81.Dockerfile
     environment:
-      - SIMPLESAMLPHP_ENV=development
+      # Environment variables for idp
+      - CI_ENV=development
+      - CI_BASE_URL=http://idp-local.rschooltoday.test/
+      - SIMPLESAMLPHP_ENV=test
       - SIMPLESAMLPHP_BASEURLPATH=http://idp-local.rschooltoday.test/samlidp/
       - SIMPLESAMLPHP_ADMIN_PASSWORD=secret
       - DB_HOST=MySQL_Server_8.4.9_Auto_Generated_Server_Certificate
       - DB_PORT=3306
+      - DB_NAME_IDP_WAF=idp_waf_local
+      - DB_NAME_IDP_AUDIT=idp_audit_local
       - DB_NAME_IDP=idp_local
       - DB_USER=root
       - DB_PASSWORD=secret
       - DB_SSL_CA=/var/lib/mysql/ca.pem
+      - ACS_API_URL=http://acs-local.rschooltoday.test/api
+      - ACS_API_USER=acsadmin
+      - ACS_API_PASSWORD=12345
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
