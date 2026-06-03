@@ -33,7 +33,7 @@ services:
       # Environment variables for idp
       - CI_ENV=development
       - CI_BASE_URL=http://idp-local.rschooltoday.test/
-      - SIMPLESAMLPHP_ENV=test
+      - SIMPLESAMLPHP_ENV=development
       - SIMPLESAMLPHP_BASEURLPATH=http://idp-local.rschooltoday.test/samlidp/
       - SIMPLESAMLPHP_ADMIN_PASSWORD=secret
       - DB_HOST=MySQL_Server_8.4.9_Auto_Generated_Server_Certificate
