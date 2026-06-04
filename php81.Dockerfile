@@ -36,6 +36,9 @@ RUN set -eux; \
 # Custom xdebug configuration
 COPY ./php-custom-xdebug-config.ini "$PHP_INI_DIR/conf.d/custom-xdebug-config.ini"
 
+# Disable the "link" function for security hardening
+# COPY ./php-disable-link-function.ini "$PHP_INI_DIR/conf.d/disable-link-function.ini"
+
 # Install Composer
 COPY --from=composer_upstream --link /usr/bin/composer /usr/local/bin/composer
 
