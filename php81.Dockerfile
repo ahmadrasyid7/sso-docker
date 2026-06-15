@@ -14,6 +14,7 @@ COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensi
 
 # Install necessary packages
 RUN apk add --no-cache \
+    ca-certificates \
     git \
     openssh \
     make \

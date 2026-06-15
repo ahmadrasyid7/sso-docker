@@ -47,6 +47,9 @@ services:
       - ACS_API_URL=http://acs-local.rschooltoday.test/api
       - ACS_API_USER=acsadmin
       - ACS_API_PASSWORD=12345
+      - RAPI_URL=https://stag-api.rschooltoday.com
+      - RAPI_USER=acsuser@rschooltoday.com
+      - RAPI_PASSWORD=mcJ5bvHE
     volumes:
       - ../idp:/srv/idp
       - ../rst-acs:/srv/rst-acs
