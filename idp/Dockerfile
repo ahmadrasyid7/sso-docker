@@ -42,6 +42,6 @@ RUN setup-user -a appuser && \
 
 USER appuser
 
-WORKDIR /srv
+WORKDIR /srv/idp
 
 EXPOSE 9000
