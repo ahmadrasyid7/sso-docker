@@ -1,0 +1,39 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    volumes:
+      - ../../tr:/srv/tr
+      - ./tr.conf:/etc/nginx/conf.d/tr.conf
+    ports:
+      - "80:80"
+
+  php-fpm:
+    build:
+      context: .
+    # env_file:
+    #   - config.env
+    volumes:
+      - ../../tr:/srv/tr
+      - db-data:/var/lib/mysql
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+
+  mongo:
+    image: mongo:6.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: secret
+    ports:
+      - "27017:27017"
+    volumes:
+      - db-data:/data/db
+
+volumes:
+  db-data:
