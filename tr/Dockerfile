@@ -6,6 +6,9 @@ FROM php:8.1-fpm-alpine
 # Use the default production configuration
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
+# Get latest ca cert
+RUN wget -c https://curl.se/ca/cacert.pem && mv cacert.pem /etc/ssl/certs/
+
 # Install dependencies
 RUN set -eux; \
     apk add --no-cache \
