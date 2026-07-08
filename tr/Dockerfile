@@ -30,6 +30,9 @@ RUN set -eux; \
         $PHPIZE_DEPS \
         linux-headers \
         libtool \
+        # for mongodb
+        openssl-dev \
+        build-base \
         # Install dependencies for gd extension
         freetype-dev \
         libpng-dev \
