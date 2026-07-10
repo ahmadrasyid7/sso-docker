@@ -2,18 +2,16 @@ services:
   nginx:
     image: nginx:stable-alpine
     volumes:
-      - ../../tr-new:/srv/tr
-      - ./tr.conf:/etc/nginx/conf.d/tr.conf
+      - ../../tr-new:/srv/tr-new
+      - ./tr-new.conf:/etc/nginx/conf.d/tr-new.conf
     ports:
       - "80:80"
 
   php-fpm:
     build:
       context: .
-    # env_file:
-    #   - config.env
     volumes:
-      - ../../tr-new:/srv/tr
+      - ../../tr-new:/srv/tr-new
       - db-data:/var/lib/mysql
 
   db:

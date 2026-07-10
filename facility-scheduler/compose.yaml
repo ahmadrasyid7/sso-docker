@@ -1,0 +1,36 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    volumes:
+      - ../../facility-scheduler:/srv/app
+      - ./nginx-fs.conf:/etc/nginx/conf.d/nginx-fs.conf
+    ports:
+      - "80:80"
+
+  php-fpm:
+    build:
+      context: .
+    volumes:
+      - ../../facility-scheduler:/srv/app
+      - db-data:/var/lib/mysql
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+
+  mongo:
+    image: mongo:8.3
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: secret
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  db-data:
+  mongo-data:
