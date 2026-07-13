@@ -2,7 +2,7 @@ services:
   nginx:
     image: nginx:stable-alpine
     volumes:
-      - ../../facility-scheduler:/srv/app
+      - ../../facility-scheduler:/srv/facility-scheduler
       - ./nginx-fs.conf:/etc/nginx/conf.d/nginx-fs.conf
     ports:
       - "80:80"
@@ -11,7 +11,7 @@ services:
     build:
       context: .
     volumes:
-      - ../../facility-scheduler:/srv/app
+      - ../../facility-scheduler:/srv/facility-scheduler
       - db-data:/var/lib/mysql
 
   db:

@@ -1,25 +1,18 @@
 # syntax=docker/dockerfile:1
 
 # Versions
-FROM php:8.1-fpm-alpine
+FROM php:8.0-fpm-alpine
 
 # Use the default development configuration
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
-
-# Get latest ca cert
-RUN wget -c https://curl.se/ca/cacert.pem && mv cacert.pem /etc/ssl/certs/
 
 # Install dependencies
 RUN set -eux; \
     apk add --no-cache \
     git \
-    alpine-conf
-
-# Install PIE for installing PHP extensions
-RUN set -eux; \
-    curl -fsSL https://github.com/php/pie/releases/latest/download/pie.phar \
-        -o /usr/local/bin/pie \
-    && chmod +x /usr/local/bin/pie
+    alpine-conf \
+    openssl \
+    openssh
 
 # Install php extensions
 RUN set -eux; \
@@ -47,10 +40,44 @@ RUN set -eux; \
         --with-freetype \
         --with-jpeg \
         --with-webp \
-    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql gd zip \
-    && pie install xdebug/xdebug \
-    && pie install mongodb/mongodb-extension \
-    && pie install redis/redis \
+    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql gd zip calendar \
+    # Install xdebug from source
+    && curl -fL -o /tmp/xdebug-3.4.7.tgz https://xdebug.org/files/xdebug-3.4.7.tgz \
+    && tar -xzf /tmp/xdebug-3.4.7.tgz -C /tmp \
+    && rm -rf /tmp/xdebug-3.4.7.tgz \
+    && cd /tmp/xdebug-3.4.7 \
+    && phpize \
+    && ./configure --enable-xdebug \
+    && make -j$(nproc) \
+    && make install \
+    && cd /tmp \
+    && rm -rf /tmp/xdebug-3.4.7 \
+    && rm -rf package.xml \
+    # Install mongodb from source
+    # && curl -fL -o /tmp/mongodb-1.20.1.tar.gz https://github.com/mongodb/mongo-php-driver/archive/refs/tags/1.20.1.tar.gz \
+    && git clone --branch 1.20.1 --single-branch https://github.com/mongodb/mongo-php-driver.git /tmp/mongo-php-driver-1.20.1 \
+    # && tar -xzf /tmp/mongodb-1.20.1.tar.gz -C /tmp \
+    # && rm -rf /tmp/mongodb-1.20.1.tar.gz \
+    && cd /tmp/mongo-php-driver-1.20.1 \
+    && git submodule update --init --recursive \
+    && phpize \
+    && ./configure --enable-mongodb \
+    && make -j$(nproc) \
+    && make install \
+    && cd /tmp \
+    && rm -rf /tmp/mongo-php-driver-1.20.1 \
+    # Install redis from source
+    && curl -fL -o /tmp/redis-6.3.0.tar.gz https://github.com/phpredis/phpredis/archive/refs/tags/6.3.0.tar.gz \
+    && tar -xzf /tmp/redis-6.3.0.tar.gz -C /tmp \
+    && rm -rf /tmp/redis-6.3.0.tar.gz \
+    && cd /tmp/phpredis-6.3.0 \
+    && phpize \
+    && ./configure --enable-redis \
+    && make -j$(nproc) \
+    && make install \
+    && cd /tmp \
+    && rm -rf /tmp/phpredis-6.3.0 \
+    && docker-php-ext-enable xdebug mongodb redis \
     && apk del .build-deps
 
 # Custom xdebug configuration
@@ -65,6 +92,6 @@ RUN setup-user -a appuser && \
 
 USER appuser
 
-WORKDIR /srv/tr
+WORKDIR /srv/facility-scheduler
 
 EXPOSE 9000
