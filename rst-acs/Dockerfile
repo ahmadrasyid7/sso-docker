@@ -20,9 +20,29 @@ RUN set -eux; \
         $PHPIZE_DEPS \
         linux-headers \
     && docker-php-ext-install -j$(nproc) mysqli pdo_mysql \
-    && pecl channel-update pecl.php.net \
-    && pecl install xdebug \
-    && pecl install redis \
+    # Install xdebug from source
+    && curl -fL -o /tmp/xdebug-3.4.7.tgz https://xdebug.org/files/xdebug-3.4.7.tgz \
+    && tar -xzf /tmp/xdebug-3.4.7.tgz -C /tmp \
+    && rm -rf /tmp/xdebug-3.4.7.tgz \
+    && cd /tmp/xdebug-3.4.7 \
+    && phpize \
+    && ./configure --enable-xdebug \
+    && make -j$(nproc) \
+    && make install \
+    && cd /tmp \
+    && rm -rf /tmp/xdebug-3.4.7 \
+    && rm -rf package.xml \
+    # Install redis from source
+    && curl -fL -o /tmp/redis-6.3.0.tar.gz https://github.com/phpredis/phpredis/archive/refs/tags/6.3.0.tar.gz \
+    && tar -xzf /tmp/redis-6.3.0.tar.gz -C /tmp \
+    && rm -rf /tmp/redis-6.3.0.tar.gz \
+    && cd /tmp/phpredis-6.3.0 \
+    && phpize \
+    && ./configure --enable-redis \
+    && make -j$(nproc) \
+    && make install \
+    && cd /tmp \
+    && rm -rf /tmp/phpredis-6.3.0 \
     && docker-php-ext-enable xdebug redis \
     && apk del .build-deps
 
