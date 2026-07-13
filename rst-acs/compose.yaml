@@ -18,10 +18,16 @@ services:
     image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: secret
+    command:
+      - --require_secure_transport=ON
     ports:
       - "3306:3306"
     volumes:
       - db-data:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - MySQL_Server_8.4.10_Auto_Generated_Server_Certificate
 
   redis:
     image: redis:7.2-alpine

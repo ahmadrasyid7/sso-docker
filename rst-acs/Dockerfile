@@ -12,7 +12,8 @@ RUN set -eux; \
     git \
     ca-certificates \
     openssl \
-    alpine-conf
+    alpine-conf \
+    make 
 
 # Install php extensions
 RUN set -eux; \
