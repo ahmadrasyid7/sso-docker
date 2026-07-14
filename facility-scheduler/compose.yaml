@@ -26,11 +26,23 @@ services:
   mongo:
     image: mongo:8.3
     environment:
-      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_DATABASE: fsmonolog
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
       MONGO_INITDB_ROOT_PASSWORD: secret
+    ports:
+      - "27017:27017"
     volumes:
       - mongo-data:/data/db
+
+  redis:
+    image: redis:7.2-alpine
+    ports:
+      - "6379:6379"
+    # command: redis-server --save 60 1 --loglevel warning --requirepass nwfQPGPnoxW6L69hRsb304hp7MOC
+    volumes:
+      - redis-data:/data
 
 volumes:
   db-data:
   mongo-data:
+  redis-data:

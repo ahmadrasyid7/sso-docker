@@ -54,18 +54,18 @@ RUN set -eux; \
     && rm -rf /tmp/xdebug-3.4.7 \
     && rm -rf package.xml \
     # Install mongodb from source
-    # && curl -fL -o /tmp/mongodb-1.20.1.tar.gz https://github.com/mongodb/mongo-php-driver/archive/refs/tags/1.20.1.tar.gz \
-    && git clone --branch 1.20.1 --single-branch https://github.com/mongodb/mongo-php-driver.git /tmp/mongo-php-driver-1.20.1 \
-    # && tar -xzf /tmp/mongodb-1.20.1.tar.gz -C /tmp \
-    # && rm -rf /tmp/mongodb-1.20.1.tar.gz \
-    && cd /tmp/mongo-php-driver-1.20.1 \
+    # && curl -fL -o /tmp/mongodb-1.17.0.tar.gz https://github.com/mongodb/mongo-php-driver/archive/refs/tags/1.17.0.tar.gz \
+    && git clone --branch 1.17.0 --single-branch https://github.com/mongodb/mongo-php-driver.git /tmp/mongo-php-driver-1.17.0 \
+    # && tar -xzf /tmp/mongodb-1.17.0.tar.gz -C /tmp \
+    # && rm -rf /tmp/mongodb-1.17.0.tar.gz \
+    && cd /tmp/mongo-php-driver-1.17.0 \
     && git submodule update --init --recursive \
     && phpize \
     && ./configure --enable-mongodb \
     && make -j$(nproc) \
     && make install \
     && cd /tmp \
-    && rm -rf /tmp/mongo-php-driver-1.20.1 \
+    && rm -rf /tmp/mongo-php-driver-1.17.0 \
     # Install redis from source
     && curl -fL -o /tmp/redis-6.3.0.tar.gz https://github.com/phpredis/phpredis/archive/refs/tags/6.3.0.tar.gz \
     && tar -xzf /tmp/redis-6.3.0.tar.gz -C /tmp \
