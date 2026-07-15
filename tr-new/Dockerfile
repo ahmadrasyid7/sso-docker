@@ -64,6 +64,6 @@ RUN setup-user -a appuser && \
 
 USER appuser
 
-WORKDIR /srv/tr
+WORKDIR /srv/tr-new
 
 EXPOSE 9000
