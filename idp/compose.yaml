@@ -4,10 +4,20 @@ services:
     volumes:
       - ../../idp:/srv/idp
       - ./nginx-idp.conf:/etc/nginx/conf.d/nginx-idp.conf
+      - ./nginx-php82-idp.conf:/etc/nginx/conf.d/nginx-php82-idp.conf
     ports:
       - "80:80"
 
   php-fpm:
+    build:
+      context: .
+    env_file:
+      - config.env
+    volumes:
+      - ../../idp:/srv/idp
+      - db-data:/var/lib/mysql
+
+  php82-fpm:
     build:
       context: .
     env_file:

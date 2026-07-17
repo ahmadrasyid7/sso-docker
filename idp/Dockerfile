@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Versions
-FROM php:8.2-fpm-alpine
+FROM php:8.1-fpm-alpine
 
 # Use the default production configuration
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
