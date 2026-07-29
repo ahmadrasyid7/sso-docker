@@ -10,6 +10,8 @@ services:
   php-fpm:
     build:
       context: .
+    env_file:
+      - config.env
     volumes:
       - ../../facility-scheduler:/srv/facility-scheduler
       - db-data:/var/lib/mysql

@@ -22,10 +22,13 @@ RUN set -eux; \
         libjpeg-turbo \
         libwebp \
         libzip \
+        libldap \
     && apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
         linux-headers \
         libtool \
+        # Install dependencies for ldap
+        openldap-dev \
         # Install dependencies for mongodb
         openssl-dev \
         build-base \
@@ -40,7 +43,7 @@ RUN set -eux; \
         --with-freetype \
         --with-jpeg \
         --with-webp \
-    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql gd zip calendar \
+    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql gd zip calendar ldap \
     # Install xdebug from source
     && curl -fL -o /tmp/xdebug-3.4.7.tgz https://xdebug.org/files/xdebug-3.4.7.tgz \
     && tar -xzf /tmp/xdebug-3.4.7.tgz -C /tmp \
@@ -53,11 +56,7 @@ RUN set -eux; \
     && cd /tmp \
     && rm -rf /tmp/xdebug-3.4.7 \
     && rm -rf package.xml \
-    # Install mongodb from source
-    # && curl -fL -o /tmp/mongodb-1.17.0.tar.gz https://github.com/mongodb/mongo-php-driver/archive/refs/tags/1.17.0.tar.gz \
     && git clone --branch 1.17.0 --single-branch https://github.com/mongodb/mongo-php-driver.git /tmp/mongo-php-driver-1.17.0 \
-    # && tar -xzf /tmp/mongodb-1.17.0.tar.gz -C /tmp \
-    # && rm -rf /tmp/mongodb-1.17.0.tar.gz \
     && cd /tmp/mongo-php-driver-1.17.0 \
     && git submodule update --init --recursive \
     && phpize \
