@@ -7,6 +7,9 @@ services:
       - ./nginx-php82-idp.conf:/etc/nginx/conf.d/nginx-php82-idp.conf
     ports:
       - "80:80"
+    depends_on:
+      - php-fpm
+      - php82-fpm
 
   php-fpm:
     build:
@@ -16,6 +19,9 @@ services:
     volumes:
       - ../../idp:/srv/idp
       - db-data:/var/lib/mysql
+    depends_on:
+      - db
+      - redis
 
   php82-fpm:
     build:
@@ -25,6 +31,9 @@ services:
     volumes:
       - ../../idp:/srv/idp
       - db-data:/var/lib/mysql
+    depends_on:
+      - db
+      - redis
 
   db:
     image: mysql:8.4.9

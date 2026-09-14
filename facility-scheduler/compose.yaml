@@ -1,11 +1,17 @@
 services:
   nginx:
     image: nginx:stable-alpine
+    depends_on:
+      certs:
+        condition: service_completed_successfully
     volumes:
       - ../../facility-scheduler:/srv/facility-scheduler
       - ./nginx-fs.conf:/etc/nginx/conf.d/nginx-fs.conf
+      # - ./nginx-fs-https-enabled.conf:/etc/nginx/conf.d/nginx-fs-https-enabled.conf
+      - cert-data:/etc/nginx/certs:ro
     ports:
       - "80:80"
+      - "443:443"
 
   php-fpm:
     build:
@@ -44,7 +50,24 @@ services:
     volumes:
       - redis-data:/data
 
+  certs:
+    image: alpine:latest
+    volumes:
+      - cert-data:/certs
+    command: >
+      sh -c '
+        apk add --no-cache openssl &&
+        if [ ! -f /certs/fs-local.rschooltoday.test.crt ] || [ ! -f /certs/fs-local.rschooltoday.test.key ]; then
+          openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+          -keyout /certs/fs-local.rschooltoday.test.key \
+          -out /certs/fs-local.rschooltoday.test.crt \
+          -subj "/CN=fs-local.rschooltoday.test"
+        fi
+      '
+    restart: no
+
 volumes:
   db-data:
   mongo-data:
   redis-data:
+  cert-data:

@@ -6,6 +6,8 @@ services:
       - ./tr-new.conf:/etc/nginx/conf.d/tr-new.conf
     ports:
       - "80:80"
+    depends_on:
+      - php-fpm
 
   php-fpm:
     build:
@@ -13,6 +15,10 @@ services:
     volumes:
       - ../../tr-new:/srv/tr-new
       - db-data:/var/lib/mysql
+    depends_on:
+      - db
+      - db-new
+      - mongo
 
   db:
     image: mysql:8.4
@@ -23,11 +29,22 @@ services:
     volumes:
       - db-data:/var/lib/mysql
 
+  db-new:
+    image: mysql:8.0
+    command: --sql-mode="STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+    environment:
+      - MYSQL_ROOT_PASSWORD=secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-new-data:/var/lib/mysql
+
   mongo:
     image: mongo:8.3
     environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: secret
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=secret
+      - GLIBC_TUNABLES=glibc.cpu.hwcaps=-SHSTK
     ports:
       - "27017:27017"
     volumes:
@@ -36,3 +53,4 @@ services:
 volumes:
   db-data:
   mongo-data:
+  db-new-data:
