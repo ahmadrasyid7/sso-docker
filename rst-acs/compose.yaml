@@ -6,6 +6,8 @@ services:
       - ./rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
     ports:
       - "80:80"
+    depends_on:
+      - php-fpm
 
   php-fpm:
     build:
@@ -13,6 +15,9 @@ services:
     volumes:
       - ../../rst-acs:/srv/rst-acs
       - db-data:/var/lib/mysql
+    depends_on:
+      - db
+      - redis
 
   db:
     image: mysql:8.4

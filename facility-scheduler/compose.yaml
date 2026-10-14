@@ -24,6 +24,7 @@ services:
 
   db:
     image: mysql:8.4
+    command: --sql-mode="STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
     environment:
       MYSQL_ROOT_PASSWORD: secret
     ports:
@@ -34,9 +35,10 @@ services:
   mongo:
     image: mongo:8.3
     environment:
-      MONGO_INITDB_DATABASE: fsmonolog
-      MONGO_INITDB_ROOT_USERNAME: mongoadmin
-      MONGO_INITDB_ROOT_PASSWORD: secret
+      - MONGO_INITDB_DATABASE=fsmonolog
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin
+      - MONGO_INITDB_ROOT_PASSWORD=secret
+      - GLIBC_TUNABLES=glibc.cpu.hwcaps=-SHSTK
     ports:
       - "27017:27017"
     volumes:
