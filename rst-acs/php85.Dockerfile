@@ -20,7 +20,7 @@ RUN set -eux; \
     apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
         linux-headers \
-    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql \
+    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql bcmath \
     # Install xdebug from source
     && curl -fL -o /tmp/xdebug-3.5.3.tgz https://xdebug.org/files/xdebug-3.5.3.tgz \
     && tar -xzf /tmp/xdebug-3.5.3.tgz -C /tmp \

@@ -3,7 +3,8 @@ services:
     image: nginx:stable-alpine
     volumes:
       - ../../idp:/srv/idp
-      - ./nginx-idp.conf:/etc/nginx/conf.d/nginx-idp.conf
+      # - ./nginx-idp.conf:/etc/nginx/conf.d/nginx-idp.conf
+      - ./nginx-idp-php82.conf:/etc/nginx/conf.d/nginx-idp-php82.conf
     ports:
       - "80:80"
     depends_on:
@@ -12,6 +13,19 @@ services:
   php-fpm:
     build:
       context: .
+    env_file:
+      - config.env
+    volumes:
+      - ../../idp:/srv/idp
+      - db-data:/var/lib/mysql
+    depends_on:
+      - db
+      - redis
+
+  php82-fpm:
+    build:
+      context: .
+      dockerfile: php82.Dockerfile
     env_file:
       - config.env
     volumes:
