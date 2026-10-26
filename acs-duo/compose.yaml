@@ -1,0 +1,47 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    volumes:
+      - ../../acs-duo-saml:/srv/acs-duo-saml
+      - ./nginx-acs-duo.conf:/etc/nginx/conf.d/nginx-acs-duo.conf
+    ports:
+      - "80:80"
+    depends_on:
+      - php-fpm
+
+  php-fpm:
+    build:
+      context: .
+    volumes:
+      - ../../acs-duo-saml:/srv/acs-duo-saml
+      - db-data:/var/lib/mysql
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+    command:
+      - --require_secure_transport=ON
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - MySQL_Server_8.4.11_Auto_Generated_Server_Certificate
+
+  redis:
+    image: redis:7.2-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --save 60 1 --loglevel warning --requirepass nwfQPGPnoxW6L69hRsb304hp7MOC
+    volumes:
+      - redis-data:/data
+
+volumes:
+  db-data:
+  redis-data:
