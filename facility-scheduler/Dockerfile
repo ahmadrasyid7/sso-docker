@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Versions
-FROM php:8.0-fpm-alpine
+FROM php:8.4-fpm-alpine
 
 # Use the default development configuration
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
@@ -45,26 +45,26 @@ RUN set -eux; \
         --with-webp \
     && docker-php-ext-install -j$(nproc) mysqli pdo_mysql gd zip calendar ldap \
     # Install xdebug from source
-    && curl -fL -o /tmp/xdebug-3.4.7.tgz https://xdebug.org/files/xdebug-3.4.7.tgz \
-    && tar -xzf /tmp/xdebug-3.4.7.tgz -C /tmp \
-    && rm -rf /tmp/xdebug-3.4.7.tgz \
-    && cd /tmp/xdebug-3.4.7 \
+    && curl -fL -o /tmp/xdebug-3.5.3.tgz https://github.com/xdebug/xdebug/archive/refs/tags/3.5.3.tar.gz \
+    && tar -xzf /tmp/xdebug-3.5.3.tgz -C /tmp \
+    && rm -rf /tmp/xdebug-3.5.3.tgz \
+    && cd /tmp/xdebug-3.5.3 \
     && phpize \
     && ./configure --enable-xdebug \
     && make -j$(nproc) \
     && make install \
     && cd /tmp \
-    && rm -rf /tmp/xdebug-3.4.7 \
+    && rm -rf /tmp/xdebug-3.5.3 \
     && rm -rf package.xml \
-    && git clone --branch 1.17.0 --single-branch https://github.com/mongodb/mongo-php-driver.git /tmp/mongo-php-driver-1.17.0 \
-    && cd /tmp/mongo-php-driver-1.17.0 \
+    && git clone --branch 1.21.12 --single-branch https://github.com/mongodb/mongo-php-driver.git /tmp/mongo-php-driver-1.21.12 \
+    && cd /tmp/mongo-php-driver-1.21.12 \
     && git submodule update --init --recursive \
     && phpize \
     && ./configure --enable-mongodb \
     && make -j$(nproc) \
     && make install \
     && cd /tmp \
-    && rm -rf /tmp/mongo-php-driver-1.17.0 \
+    && rm -rf /tmp/mongo-php-driver-1.21.12 \
     # Install redis from source
     && curl -fL -o /tmp/redis-6.3.0.tar.gz https://github.com/phpredis/phpredis/archive/refs/tags/6.3.0.tar.gz \
     && tar -xzf /tmp/redis-6.3.0.tar.gz -C /tmp \

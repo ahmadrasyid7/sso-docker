@@ -7,7 +7,6 @@ services:
     volumes:
       - ../../facility-scheduler:/srv/facility-scheduler
       - ./nginx-fs.conf:/etc/nginx/conf.d/nginx-fs.conf
-      # - ./nginx-fs-https-enabled.conf:/etc/nginx/conf.d/nginx-fs-https-enabled.conf
       - cert-data:/etc/nginx/certs:ro
     ports:
       - "80:80"
