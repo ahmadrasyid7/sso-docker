@@ -1,0 +1,40 @@
+services:
+  nginx:
+    image: nginx:stable-alpine
+    volumes:
+      - ../../acs-mnscu-php8:/srv/acs-mnscu-php8
+      - ./nginx-acs-mnscu.conf:/etc/nginx/conf.d/nginx-acs-mnscu.conf
+    ports:
+      - "80:80"
+    depends_on:
+      - php-fpm
+
+  php-fpm:
+    build:
+      context: .
+    env_file:
+      - config.env
+    volumes:
+      - ../../acs-mnscu-php8:/srv/acs-mnscu-php8
+      - db-data:/var/lib/mysql
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: acs_mnscu
+    command:
+      - --require_secure_transport=ON
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      default:
+        aliases:
+          - MySQL_Server_8.4.13_Auto_Generated_Server_Certificate
+
+volumes:
+  db-data:

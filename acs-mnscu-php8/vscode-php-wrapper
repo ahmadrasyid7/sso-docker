@@ -1,0 +1,13 @@
+#!/bin/sh
+docker run \
+        --network=host \
+        --rm \
+        -e HOME="$HOME" \
+        -u $(id -u):$(id -g) \
+        -v "$HOME/VMA-Work/acs-mnscu-php8":"$HOME/VMA-Work/acs-mnscu-php8" \
+        -w "$PWD" \
+        php:8.3-alpine \
+        php "$@"
+
+exit $?
+
