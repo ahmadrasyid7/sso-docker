@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Versions
-FROM php:8.0-fpm-alpine
+FROM php:8.5-fpm-alpine
 
 # Use the default development configuration
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
@@ -20,18 +20,18 @@ RUN set -eux; \
     apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
         linux-headers \
-    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql \
+    && docker-php-ext-install -j$(nproc) mysqli pdo_mysql bcmath \
     # Install xdebug from source
-    && curl -fL -o /tmp/xdebug-3.4.7.tgz https://xdebug.org/files/xdebug-3.4.7.tgz \
-    && tar -xzf /tmp/xdebug-3.4.7.tgz -C /tmp \
-    && rm -rf /tmp/xdebug-3.4.7.tgz \
-    && cd /tmp/xdebug-3.4.7 \
+    && curl -fL -o /tmp/xdebug-3.5.3.tgz https://xdebug.org/files/xdebug-3.5.3.tgz \
+    && tar -xzf /tmp/xdebug-3.5.3.tgz -C /tmp \
+    && rm -rf /tmp/xdebug-3.5.3.tgz \
+    && cd /tmp/xdebug-3.5.3 \
     && phpize \
     && ./configure --enable-xdebug \
     && make -j$(nproc) \
     && make install \
     && cd /tmp \
-    && rm -rf /tmp/xdebug-3.4.7 \
+    && rm -rf /tmp/xdebug-3.5.3 \
     && rm -rf package.xml \
     # Install redis from source
     && curl -fL -o /tmp/redis-6.3.0.tar.gz https://github.com/phpredis/phpredis/archive/refs/tags/6.3.0.tar.gz \

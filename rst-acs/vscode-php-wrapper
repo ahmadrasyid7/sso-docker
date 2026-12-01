@@ -6,7 +6,7 @@ docker run \
         -u $(id -u):$(id -g) \
         -v "$HOME/VMA-Work/rst-acs":"$HOME/VMA-Work/rst-acs" \
         -w "$PWD" \
-        php:8.1-alpine \
+        php:8.5-alpine \
         php "$@"
 
 exit $?

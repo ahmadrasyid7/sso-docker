@@ -4,40 +4,14 @@ services:
     volumes:
       - ../../rst-acs:/srv/rst-acs
       - ./rst-acs.conf:/etc/nginx/conf.d/rst-acs.conf
-      - ./rst-acs-php85.conf:/etc/nginx/conf.d/rst-acs-php85.conf
-      - ./rst-acs-php84.conf:/etc/nginx/conf.d/rst-acs-php84.conf
     ports:
       - "80:80"
     depends_on:
       - php-fpm
-      - php85-fpm
-      - php84-fpm
 
   php-fpm:
     build:
       context: .
-    volumes:
-      - ../../rst-acs:/srv/rst-acs
-      - db-data:/var/lib/mysql
-    depends_on:
-      - db
-      - redis
-
-  php85-fpm:
-    build:
-      context: .
-      dockerfile: php85.Dockerfile
-    volumes:
-      - ../../rst-acs:/srv/rst-acs
-      - db-data:/var/lib/mysql
-    depends_on:
-      - db
-      - redis
-
-  php84-fpm:
-    build:
-      context: .
-      dockerfile: php84.Dockerfile
     volumes:
       - ../../rst-acs:/srv/rst-acs
       - db-data:/var/lib/mysql
